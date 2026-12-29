@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "code-review-team",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "BUG-MUTABLE-DEFAULT",
+              "shortDescription": {
+                "text": "BUG-MUTABLE-DEFAULT"
+              }
+            },
+            {
+              "id": "BUG-OFF-BY-ONE",
+              "shortDescription": {
+                "text": "BUG-OFF-BY-ONE"
+              }
+            },
+            {
+              "id": "BUG-SIDE-EFFECT",
+              "shortDescription": {
+                "text": "BUG-SIDE-EFFECT"
+              }
+            },
+            {
+              "id": "PEP8-B006",
+              "shortDescription": {
+                "text": "PEP8-B006"
+              }
+            },
+            {
+              "id": "PEP8-N802",
+              "shortDescription": {
+                "text": "PEP8-N802"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "BUG-OFF-BY-ONE",
+          "level": "warning",
+          "message": {
+            "text": "Цикл починається з індексу 1, через що пропускається перший елемент списку values. Виправлення: Змініть діапазон на range(len(values)) або підсумовуйте елементи напряму [[Правила рев'ю коду команди#Пріоритети зауважень]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r3_stats.py"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "bug",
+            "priority": 1
+          }
+        },
+        {
+          "ruleId": "BUG-MUTABLE-DEFAULT",
+          "level": "warning",
+          "message": {
+            "text": "Використання мутабельного об'єкта як значення за замовчуванням призводить до накопичення старих даних при наступних викликах. Виправлення: Використовуйте None як значення за замовчуванням та створюйте новий список всередині функції [[Правила рев'ю коду команди#Пріоритети зауважень]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r3_stats.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "bug",
+            "priority": 1
+          }
+        },
+        {
+          "ruleId": "BUG-SIDE-EFFECT",
+          "level": "warning",
+          "message": {
+            "text": "Метод sort() сортує вхідний список xs на місці, що змінює оригінальний об'єкт поза функцією. Виправлення: Використовуйте функцію sorted(xs) замість методу sort() [[Правила рев'ю коду команди#Пріоритети зауважень]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r3_stats.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "bug",
+            "priority": 1
+          }
+        },
+        {
+          "ruleId": "PEP8-B006",
+          "level": "note",
+          "message": {
+            "text": "Використання мутабельного об'єкта як значення за замовчуванням у аргументі функції. Виправлення: Використовуйте None як значення за замовчуванням: def add_score(score, scores=None): [[Правила рев'ю коду команди#Пріоритети зауважень]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r3_stats.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "style",
+            "priority": 3
+          }
+        },
+        {
+          "ruleId": "PEP8-N802",
+          "level": "note",
+          "message": {
+            "text": "Ім'я функції 'Median' написано з великої літери, що порушує угоду про іменування snake_case. Виправлення: Змініть назву функції на lowercase: def median(xs): [[Правила рев'ю коду команди#Пріоритети зауважень]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r3_stats.py"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "style",
+            "priority": 3
+          }
+        }
+      ]
+    }
+  ]
+}

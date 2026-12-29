@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "code-review-team",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "CWE-502",
+              "shortDescription": {
+                "text": "CWE-502"
+              }
+            },
+            {
+              "id": "CWE-78",
+              "shortDescription": {
+                "text": "CWE-78"
+              }
+            },
+            {
+              "id": "CWE-798",
+              "shortDescription": {
+                "text": "CWE-798"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-798",
+          "level": "error",
+          "message": {
+            "text": "Використання жорстко закодованого пароля в коді може призвести до несанкціонованого доступу. Виправлення: Зберігайте паролі у безпечному середовищі або використовуйте змінні оточення згідно з [[Безпечне кодування Python#Небезпечна десеріалізація і секрети]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r4_backup.py"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "security",
+            "priority": 1
+          }
+        },
+        {
+          "ruleId": "CWE-78",
+          "level": "error",
+          "message": {
+            "text": "Виконання оболонки зі склеєними аргументами створює вразливість до ін'єкцій команд ОС. Виправлення: Використовуйте subprocess.call із списком аргументів без shell=True."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r4_backup.py"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "security",
+            "priority": 1
+          }
+        },
+        {
+          "ruleId": "CWE-502",
+          "level": "error",
+          "message": {
+            "text": "Десеріалізація неперевірених даних за допомогою pickle є небезпечною та може призвести до виконання довільного коду. Виправлення: Використовуйте безпечніші формати серіалізації, такі як json, як зазначено в [[Безпечне кодування Python#Небезпечна десеріалізація і секрети]]."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r4_backup.py"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "security",
+            "priority": 1
+          }
+        }
+      ]
+    }
+  ]
+}

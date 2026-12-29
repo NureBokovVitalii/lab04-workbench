@@ -1,0 +1,8 @@
+$ E2E_URL=http://localhost:8514 uv run pytest tests/e2e -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0
+collected 1 item
+
+tests/e2e/test_demo_e2e.py::test_demo_question_review_and_save PASSED [100%]
+
+============================== 1 passed in 12.67s ==============================

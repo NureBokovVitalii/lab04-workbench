@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "code-review-team",
+          "version": "1.0.0",
+          "rules": [
+            {
+              "id": "BUG-RESOURCE-LEAK",
+              "shortDescription": {
+                "text": "BUG-RESOURCE-LEAK"
+              }
+            },
+            {
+              "id": "BUG-SILENT-EXCEPTION",
+              "shortDescription": {
+                "text": "BUG-SILENT-EXCEPTION"
+              }
+            },
+            {
+              "id": "CWE-22",
+              "shortDescription": {
+                "text": "CWE-22"
+              }
+            },
+            {
+              "id": "PEP8-E701",
+              "shortDescription": {
+                "text": "PEP8-E701"
+              }
+            },
+            {
+              "id": "PEP8-E741",
+              "shortDescription": {
+                "text": "PEP8-E741"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CWE-22",
+          "level": "error",
+          "message": {
+            "text": "Використання неперевіреного імені файлу може призвести до вразливості обходу шляху (path traversal). Виправлення: Використовуйте os.path.basename для запобігання виходу за межі директорії. [[Правила рев'ю коду команди#Пріоритети зауважень]]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r2_upload.py"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "security",
+            "priority": 1
+          }
+        },
+        {
+          "ruleId": "BUG-RESOURCE-LEAK",
+          "level": "warning",
+          "message": {
+            "text": "Файл відкривається без використання менеджера контексту або явного закриття, що призводить до витоку дескриптора файлу. Виправлення: Використовуйте конструкцію with open(path) as f: для автоматичного закриття файлу. [[Правила рев'ю коду команди#Пріоритети зауважень]]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r2_upload.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "bug",
+            "priority": 2
+          }
+        },
+        {
+          "ruleId": "BUG-RESOURCE-LEAK",
+          "level": "warning",
+          "message": {
+            "text": "Файл для запису відкривається без закриття у разі виникнення помилки або успішного виконання. Виправлення: Використовуйте контекстний менеджер with open(target, 'w') as out: замість прямого виклику open. [[Правила рев'ю коду команди#Пріоритети зауважень]]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r2_upload.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "bug",
+            "priority": 2
+          }
+        },
+        {
+          "ruleId": "BUG-SILENT-EXCEPTION",
+          "level": "warning",
+          "message": {
+            "text": "Блок except: pass приховує будь-які помилки запису, що ускладнює діагностику проблем. Виправлення: Обробляйте конкретні винятки або логуйте помилку замість її повного приховування. [[Правила рев'ю коду команди#Пріоритети зауважень]]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r2_upload.py"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "bug",
+            "priority": 2
+          }
+        },
+        {
+          "ruleId": "PEP8-E701",
+          "level": "note",
+          "message": {
+            "text": "Множинні інструкції в одному рядку заборонені стилем PEP 8. Виправлення: Розмістіть цикл та його тіло на окремих рядках. [[Правила рев'ю коду команди#Пріоритети зауважень]]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r2_upload.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "style",
+            "priority": 3
+          }
+        },
+        {
+          "ruleId": "PEP8-E741",
+          "level": "note",
+          "message": {
+            "text": "Використання змінної 'l' (мала літера l) є поганою практикою через схожість з цифрою 1. Виправлення: Перейменуйте змінну 'l' на більш описову, наприклад 'line'. [[Правила рев'ю коду команди#Пріоритети зауважень]]"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "r2_upload.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "source": "style",
+            "priority": 3
+          }
+        }
+      ]
+    }
+  ]
+}

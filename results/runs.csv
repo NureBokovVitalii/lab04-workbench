@@ -1,0 +1,24 @@
+id,kind,created,input,llm_calls,tokens,seconds,stop_reason,findings,rating,saved_path
+9f5f21564a1b,ask,2026-12-29T07:50:57,Чи можна розпаковувати pickle з недовірених даних?,4,2357,9.42,,,,
+1d3ef5340ead,ask,2026-12-29T07:44:13,Чому не можна писати порожній except?,3,1224,4.38,,,,
+72c5ba58dc74,ask,2026-12-29T07:44:05,Як захиститися від SQL-ін'єкції в sqlite3?,2,979,3.77,,,,
+aa96c89827ad,ask,2026-12-29T07:43:58,Яка максимальна довжина рядка за PEP 8?,2,1009,3.5,,,,
+33b6541befb7,ask,2026-12-29T07:43:52,Які зауваження треба виправити до злиття?,2,1402,2.06,,,,
+9a8e29c4fc40,review,2026-12-29T07:43:47,"r5_clean.py: """"""Невеликий модуль без навмисних дефектів (пер",4,2678,4.69,approved,0,,
+9ed10ea1b92b,review,2026-12-29T07:43:39,"r4_backup.py: import pickle
+import subprocess
+
+ADMIN_PASSWOR",4,3776,10.59,approved,3,,
+4cee6dd34f85,review,2026-12-29T07:43:26,"r3_stats.py: def average(values):
+    total = 0
+    for i in",4,4621,12.34,approved,5,,
+db9a9cba3def,review,2026-12-29T07:43:10,"r2_upload.py: import os
+
+UPLOAD_DIR = ""/srv/uploads""
+
+def re",4,5874,5.65,approved,6,,
+c1c18a9482d9,review,2026-12-29T07:43:02,"r1_users.py: import sqlite3
+
+DB_PATH = ""users.db""
+
+def find_",4,4523,7.17,approved,4,,
